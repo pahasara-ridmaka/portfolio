@@ -1,4 +1,4 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a [Next.js](https://nextjs.org) portfolio project built to look and feel like a Twitter-style dark timeline. It includes a simple timeline, compose box, and profile card to showcase your projects and updates.
 
 ## Getting Started
 
@@ -16,7 +16,24 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file. Tailwind CSS is used for styling, and the default theme is dark.
+## Customize & Use
+
+- Edit `app/components/ProfileCard.tsx` to set your name, bio, GitHub URL and Resume link.
+- Edit `app/data/posts.ts` to add initial posts and project highlights.
+- Add `public/resume.pdf` if you want the "Resume" link to download a file.
+
+## Dev
+
+Run locally:
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000
+
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 

@@ -1,8 +1,19 @@
-@import "tailwindcss";
+@import "tailwindcss/preflight";
+@import "tailwindcss/theme";
+@import "tailwindcss/utilities";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+
+  /* Minimal gradient vars */
+  --bg-surface: #0a0a0a; /* fallback solid color */
+  --bg-gradient-angle: 125deg;
+  --bg-gradient-start: rgba(16, 22, 32, 0.95); /* subtle tint */
+  --bg-gradient-end: rgba(6, 8, 12, 0.98);     /* slightly darker */
+  --bg-sheen-1: rgba(16, 24, 36, 0.06);        /* soft radial sheen */
+  --bg-sheen-2: rgba(255, 255, 255, 0.02);     /* gentle highlight */
+  --card-surface: rgba(255, 255, 255, 0.02);   /* card translucent */
 }
 
 @theme inline {
@@ -12,15 +23,54 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Always dark for this portfolio */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+
+    /* keep the same gradient vars to remain consistent in dark mode */
+    --bg-surface: #0a0a0a;
+    --bg-gradient-angle: 125deg;
+    --bg-gradient-start: rgba(16, 22, 32, 0.95);
+    --bg-gradient-end: rgba(6, 8, 12, 0.98);
+    --bg-sheen-1: rgba(16, 24, 36, 0.06);
+    --bg-sheen-2: rgba(255, 255, 255, 0.02);
+    --card-surface: rgba(255, 255, 255, 0.02);
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--bg-surface);
+  /* layered, low-contrast gradient for a minimalist look */
+  background-image:
+    linear-gradient(var(--bg-gradient-angle), var(--bg-gradient-start), var(--bg-gradient-end)),
+    radial-gradient(40% 30% at 10% 15%, var(--bg-sheen-1), transparent 18%),
+    radial-gradient(30% 20% at 90% 85%, var(--bg-sheen-2), transparent 6%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  background-blend-mode: normal, overlay, overlay;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* helper class for the centered layout card */
+.card {
+  /* translucent card to let gradient subtly show through */
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  /* fallback if gradient not desired:
+     background-color: var(--card-surface); */
+  border: 1px solid rgba(255,255,255, 0.04);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* small forms tweaks */
+textarea:focus {
+  outline: none;
+}
+
+html {
+  overflow-y: scroll;
 }
